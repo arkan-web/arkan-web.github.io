@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barber Hilal באקה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident neighbourhood barbershop, warm and direct, bilingual Hebrew / Arabic
+   IDEA: the shop itself: striped barber pole, a mirror wall, a chalkboard price list
+   PICTURE: layered hero scene of the chair, round mirror and spinning pole under a warm lamp
+   COLOUR and TYPE: deep bottle green field, warm white, pole red accent, brass details; Rubik (Hebrew + Arabic)
+   LAYOUT: full-width bands: hero scene, chalkboard prices, work gallery, booking form, hours and map, footer */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f6f2ea,#0c1a15);--ink:light-dark(#17211d,#f1ece3);--soft:light-dark(#5b6560,#aab3ad);
+ --green:#123a2e;--green2:#0d2b22;--red:#d23c3c;--brass:#c9a25a;--card:light-dark(#fffdf8,#13241d);--line:light-dark(#ddd5c6,#244036)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+.lead{color:var(--soft);max-width:60ch;margin:12px 0 0}
+.demo{font-size:13px;color:var(--soft)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--green2);color:#f1ece3;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
+.logo svg{width:22px;height:34px}
+nav .links{display:flex;gap:18px;margin-inline-start:auto;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-size:15px;opacity:.85}
+nav .links a:hover{opacity:1}
+.lang{display:flex;border:1px solid #ffffff40;border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 12px;font-size:14px;min-height:32px;display:grid;place-items:center}
+.lang button[aria-pressed=true]{background:#f1ece3;color:var(--green2);font-weight:700}
+.lang button:focus-visible,.btn:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+/* hero */
+.hero{background:radial-gradient(ellipse at 30% 20%,#1d5543 0,var(--green) 45%,var(--green2) 100%);color:#f1ece3}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+.hero p{font-size:18px;opacity:.88;max-width:34ch;margin:16px 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.today{margin-top:22px;display:flex;align-items:center;gap:10px;font-size:15px;opacity:.9}
+.dot{width:10px;height:10px;border-radius:50%;background:#59d08c;box-shadow:0 0 0 4px #59d08c33}
+.dot.off{background:#e0675f;box-shadow:0 0 0 4px #e0675f33}
+.scene{width:100%;aspect-ratio:1/0.86;display:block}
+@keyframes spin{to{transform:translateY(-36px)}}
+.stripes{animation:spin 2.4s linear infinite}
+@media(prefers-reduced-motion:reduce){.stripes{animation:none}html{scroll-behavior:auto}}
+/* prices */
+.board{margin-top:28px;background:#1b2a25;color:#efeadf;border-radius:18px;padding:clamp(20px,3.5vw,40px);border:10px solid #6b4a2b;box-shadow:inset 0 0 60px #0006}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 48px}
+.row{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px dashed #ffffff30}
+.row b{font-weight:500;font-size:18px}
+.row small{display:block;font-size:13px;opacity:.7}
+.row .fill{flex:1;border-bottom:2px dotted #ffffff40;transform:translateY(-5px)}
+.row .p{font-weight:800;font-size:20px;white-space:nowrap;color:#f3c977}
+/* gallery */
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,28%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:28px}
+.gal figure{margin:0;scroll-snap-align:start;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.gal svg{display:block;width:100%;aspect-ratio:4/5}
+.gal figcaption{padding:10px 14px;font-size:14px;color:var(--soft)}
+.galnav{display:flex;gap:8px;margin-top:8px}
+.galnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+/* booking */
+.book{background:var(--green);color:#f1ece3}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.book .lead{color:#f1ece3cc}
+form{background:#fffdf8;color:#17211d;border-radius:18px;padding:clamp(18px,3vw,30px);display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select{font:inherit;font-size:16px;min-height:46px;padding:0 12px;border-radius:10px;border:1.5px solid #cfc6b4;background:#fff;color:#17211d}
+input:focus,select:focus{outline:3px solid var(--brass);outline-offset:1px;border-color:transparent}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.out{font-size:14px;color:#3d4743;background:#f1ece3;border-radius:10px;padding:10px 12px;display:none}
+.out.show{display:block}
+/* info */
+.info .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}
+td{padding:11px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:end;white-space:nowrap;font-weight:500}
+tr.now td{color:var(--red);font-weight:700}
+.map{margin-top:18px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.map svg{display:block;width:100%;height:auto}
+.map .btns{padding:14px}
+.map .btn.ghost{color:var(--ink)}
+footer{background:var(--green2);color:#f1ece3b3;font-size:14px;padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+.promo{background:var(--card);border-top:1px solid var(--line)}.promo .btn.ghost{color:var(--ink)}
+.fab{position:fixed;inset-inline-start:16px;bottom:16px;z-index:6;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px #0005}
+.fab svg{width:30px;height:30px}
+@media(max-width:820px){.hero .wrap,.book .wrap,.info .wrap{grid-template-columns:minmax(0,1fr)}.prices{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.lang{margin-inline-start:auto}}
+@media(max-width:600px){.gal{grid-auto-columns:78%}.two{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:42px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top"><svg viewBox="0 0 22 34" aria-hidden="true"><rect x="5" y="3" width="12" height="28" rx="6" fill="#f1ece3"/><path d="M5 9l12-5M5 17l12-5M5 25l12-5M5 33l12-5" stroke="#d23c3c" stroke-width="3"/><rect x="3" y="0" width="16" height="4" rx="2" fill="#c9a25a"/><rect x="3" y="30" width="16" height="4" rx="2" fill="#c9a25a"/></svg><span data-t="brand">Barber Hilal</span></a>
+  <div class="links"><a href="#prices" data-t="navPrices">מחירון</a><a href="#work" data-t="navWork">עבודות</a><a href="#book" data-t="navBook">קביעת תור</a><a href="#info" data-t="navInfo">מיקום</a></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="lhe" aria-pressed="true">עב</button><button type="button" id="lar" aria-pressed="false">عر</button></div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1 data-t="heroTitle">תספורת מדויקת. זקן מסודר. בלי לחכות.</h1>
+      <p data-t="heroText">מספרת גברים בלב טירה. קובעים תור בוואטסאפ ומגיעים בדיוק בזמן.</p>
+      <div class="btns">
+        <a class="btn red" href="https://barber-hilal.zenat.app" data-t="ctaBook">לקביעת תור</a>
+        <a class="btn ghost" href="#prices" data-t="ctaPrices">למחירון</a>
+      </div>
+      <a class="today" href="https://barber-hilal.zenat.app" style="text-decoration:none"><span style="color:#f3c977;font-size:18px">★★★★★</span><span data-t="rating">5.0 · 139 ביקורות באפליקציית ZENAT</span></a>
+    </div>
+    <svg class="scene" viewBox="0 0 520 448" role="img" aria-label="Barber chair, mirror and barber pole">
+      <defs>
+        <radialGradient id="lamp" cx="50%" cy="30%" r="60%"><stop offset="0" stop-color="#ffe2a6" stop-opacity=".55"/><stop offset="1" stop-color="#ffe2a6" stop-opacity="0"/></radialGradient>
+        <linearGradient id="mir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b6a58"/><stop offset=".55" stop-color="#173f33"/><stop offset="1" stop-color="#0f2e25"/></linearGradient>
+        <linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8372f"/><stop offset="1" stop-color="#7d2019"/></linearGradient>
+        <linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#8f969a"/><stop offset=".5" stop-color="#e7ebec"/><stop offset="1" stop-color="#7c8387"/></linearGradient>
+        <clipPath id="poleclip"><rect x="440" y="96" width="36" height="200" rx="18"/></clipPath>
+        <pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#0e2a21"/><rect width="20" height="20" fill="#163a2e"/><rect x="20" y="20" width="20" height="20" fill="#163a2e"/></pattern>
+      </defs>
+      <rect x="20" y="340" width="480" height="100" rx="14" fill="url(#tile)" opacity=".85"/>
+      <ellipse cx="240" cy="150" rx="260" ry="240" fill="url(#lamp)"/>
+      <!-- mirror -->
+      <circle cx="230" cy="150" r="118" fill="#c9a25a"/>
+      <circle cx="230" cy="150" r="106" fill="url(#mir)"/>
+      <path d="M160 92 Q205 60 262 70" stroke="#ffffff55" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M176 120 Q200 102 226 100" stroke="#ffffff30" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <!-- shelf with tools -->
+      <rect x="110" y="272" width="240" height="10" rx="4" fill="#6b4a2b"/>
+      <rect x="126" y="236" width="18" height="36" rx="5" fill="#e7e1d4"/><rect x="129" y="228" width="12" height="10" rx="3" fill="#c9a25a"/>
+      <rect x="154" y="246" width="22" height="26" rx="6" fill="#d23c3c"/>
+      <g transform="translate(300 248) rotate(-20)"><rect width="40" height="7" rx="3" fill="url(#chrome)"/><circle cx="-4" cy="3" r="6" fill="none" stroke="#2b2b2b" stroke-width="3"/><circle cx="-4" cy="14" r="6" fill="none" stroke="#2b2b2b" stroke-width="3"/></g>
+      <!-- chair -->
+      <ellipse cx="236" cy="420" rx="120" ry="14" fill="#00000055"/>
+      <rect x="226" y="350" width="20" height="62" fill="url(#chrome)"/>
+      <ellipse cx="236" cy="414" rx="70" ry="12" fill="url(#chrome)"/>
+      <rect x="168" y="222" width="136" height="104" rx="26" fill="url(#leather)"/>
+      <rect x="168" y="222" width="136" height="20" rx="10" fill="#ffffff22"/>
+      <rect x="150" y="318" width="172" height="40" rx="16" fill="url(#leather)"/>
+      <rect x="138" y="300" width="34" height="16" rx="8" fill="#2a2a2a"/><rect x="300" y="300" width="34" height="16" rx="8" fill="#2a2a2a"/>
+      <rect x="208" y="202" width="56" height="26" rx="12" fill="#7d2019"/>
+      <!-- pole -->
+      <rect x="434" y="80" width="48" height="18" rx="9" fill="#c9a25a"/>
+      <rect x="434" y="294" width="48" height="18" rx="9" fill="#c9a25a"/>
+      <rect x="440" y="96" width="36" height="200" rx="18" fill="#f6f2ea"/>
+      <g clip-path="url(#poleclip)"><g class="stripes"><path id="st" d="M440 110 l36 -18 v14 l-36 18z" fill="#d23c3c"/>
+        <use href="#st" y="36"/><use href="#st" y="72"/><use href="#st" y="108"/><use href="#st" y="144"/><use href="#st" y="180"/><use href="#st" y="216"/></g></g>
+      <rect x="440" y="96" width="12" height="200" rx="6" fill="#ffffff55"/>
+      <rect x="455" y="312" width="6" height="40" fill="#c9a25a"/>
+    </svg>
+  </div>
+</header>
+
+<section class="band" id="prices">
+  <div class="wrap">
+    <h2 data-t="pricesTitle">מחירון</h2>
+    <p class="lead" data-t="pricesLead">כל השירותים כוללים חפיפה וסידור. משך הטיפול משוער.</p>
+    <div class="board"><div class="prices" id="priceList"></div></div>
+    <h3 style="margin-top:34px;font-size:24px" data-t="prodTitle">מוצרים למכירה במספרה</h3><div class="board" style="margin-top:14px"><div class="prices" id="prodList"></div></div>
+  </div>
+</section>
+
+<section class="band" id="work" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-t="workTitle">מהכיסא שלנו</h2>
+    <p class="lead" data-t="workLead">כאן יופיעו תמונות של תספורות וזקנים מהמספרה.</p>
+    <div class="gal" id="gal"></div>
+    <div class="galnav"><button type="button" id="gprev" aria-label="Previous">›</button><button type="button" id="gnext" aria-label="Next">‹</button></div>
+  </div>
+</section>
+
+<section class="band book" id="book">
+  <div class="wrap">
+    <div>
+      <h2 data-t="bookTitle">קובעים תור בכמה שניות</h2>
+      <p class="lead" data-t="bookLead">בוחרים שירות ושעה פנויה באפליקציית ההזמנות, ומקבלים אישור מיידי. אפשר גם לשלוח הודעה בוואטסאפ.</p>
+    </div>
+    <div class="form" style="background:#fffdf8;color:#17211d;border-radius:18px;padding:clamp(18px,3vw,30px);display:grid;gap:12px">
+      <a class="btn red" style="justify-content:center" href="https://barber-hilal.zenat.app" data-t="bookZ">לקביעת תור באפליקציה</a>
+      <a class="btn" style="justify-content:center;background:#25d366;color:#fff" href="https://wa.me/972524118633" data-t="bookW">הודעה בוואטסאפ</a>
+      <a class="btn ghost" style="justify-content:center;color:#17211d" href="tel:+972524118633" dir="ltr">052-411-8633</a>
+      <p style="margin:4px 0 0;font-size:14px;color:#5b6560" data-t="bookNote">מומלץ להגיע בזמן. כך כולם מקבלים שירות בלי לחכות.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band info" id="info">
+  <div class="wrap">
+    <div>
+      <h2 data-t="whereTitle">איפה אנחנו</h2>
+      <p class="lead" data-t="address">ביר ברווין / אלקאסמי, באקה אל-גרבייה</p>
+      <div class="map">
+        <svg viewBox="0 0 400 180" aria-hidden="true"><rect width="400" height="180" fill="#dcd6c8"/><path d="M0 120 L400 90" stroke="#fff" stroke-width="18"/><path d="M150 0 L190 180" stroke="#fff" stroke-width="12"/><path d="M300 0 L280 180" stroke="#fff" stroke-width="8"/><rect x="40" y="20" width="80" height="60" rx="6" fill="#c9d2bf"/><rect x="215" y="120" width="50" height="45" rx="6" fill="#c9d2bf"/><path d="M200 52 c-14 0 -24 10 -24 23 c0 18 24 40 24 40 s24 -22 24 -40 c0 -13 -10 -23 -24 -23z" fill="#d23c3c"/><circle cx="200" cy="75" r="8" fill="#fff"/></svg>
+        <div class="btns"><a class="btn ghost" href="https://waze.com/ul?ll=32.4191946849948,35.034949779510505&navigate=yes" data-t="waze">ניווט ב-Waze</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=32.4191946849948,35.034949779510505" data-t="gmaps">Google Maps</a></div>
+      </div>
+      <p class="lead" data-t="parking">יש חניה במקום.</p>
+    </div>
+    <div>
+      <h2 data-t="followTitle">עקבו אחרינו</h2>
+      <p class="lead" data-t="followLead">תספורות חדשות, לפני ואחרי, וכל העדכונים.</p>
+      <div class="btns" style="margin-top:18px;display:grid;gap:12px">
+        <a class="btn ghost" style="color:var(--ink);justify-content:center" href="https://instagram.com/hilalgnaeim">Instagram · @hilalgnaeim</a>
+        <a class="btn ghost" style="color:var(--ink);justify-content:center" href="https://www.tiktok.com/@.hilal.barber">TikTok · @.hilal.barber</a>
+        <a class="btn ghost" style="color:var(--ink);justify-content:center" href="https://barber-hilal.zenat.app" data-t="zenatLink">כל הביקורות ב-ZENAT</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer><span data-t="foot">© Barber Hilal · באקה אל-גרבייה</span><a data-t="credit" href="https://arkan-web.github.io/">עיצוב ובנייה: ארכאן דיגיטל</a></footer>
+
+<a class="fab" id="fab" href="https://wa.me/972524118633" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg></a>
+
+<script>
+{
+const T={
+he:{brand:'Barber Hilal',navPrices:'מחירון',navWork:'עבודות',navBook:'קביעת תור',navInfo:'מיקום',heroTitle:'תספורת מדויקת אצל הילאל.',heroText:'מספרת גברים בבאקה אל-גרבייה. קובעים תור באפליקציה, מגיעים בזמן, ויוצאים מסודרים.',ctaBook:'לקביעת תור',ctaPrices:'למחירון',rating:'5.0 · 139 ביקורות באפליקציית ZENAT',pricesTitle:'מחירון',pricesLead:'המחירים מעודכנים לפי אפליקציית ההזמנות.',prodTitle:'מוצרים למכירה במספרה',workTitle:'מהכיסא שלנו',workLead:'כאן יופיעו תמונות של העבודות של הילאל.',bookTitle:'קובעים תור בכמה שניות',bookLead:'בוחרים שירות ושעה פנויה באפליקציית ההזמנות, ומקבלים אישור מיידי. אפשר גם לשלוח הודעה בוואטסאפ.',bookZ:'לקביעת תור באפליקציה',bookW:'הודעה בוואטסאפ',bookNote:'מומלץ להגיע בזמן. כך כולם מקבלים שירות בלי לחכות.',whereTitle:'איפה אנחנו',address:'ביר ברווין / אלקאסמי, באקה אל-גרבייה',parking:'יש חניה במקום.',followTitle:'עקבו אחרינו',followLead:'תספורות חדשות, לפני ואחרי, וכל העדכונים.',zenatLink:'כל הביקורות ב-ZENAT',waze:'ניווט ב-Waze',gmaps:'Google Maps',foot:'© Barber Hilal · באקה אל-גרבייה',credit:'עיצוב ובנייה: ארכאן דיגיטל',
+ cur:'₪',services:[['תספורת גבר','השירות הכי מבוקש',50],['תספורת ילד','',50],['טיפול פנים','',200]],
+ prods:[['שמפו נגד קשקשים',60],['קרם סיליקון ללחות והזנה לשיער',50],['שמן לטיפוח הזקן והשפם',50],['קרם לחות לזקן ולשפם',50]],
+ gal:['פייד קלאסי','זקן מעוצב','תספורת ילד','קווים ועיצוב','סטייל']},
+ar:{brand:'باربر هلال',navPrices:'الأسعار',navWork:'أعمالنا',navBook:'حجز دور',navInfo:'الموقع',heroTitle:'قصّة دقيقة عند هلال.',heroText:'صالون حلاقة رجالي في باقة الغربية. احجز دورك بالتطبيق، تعال في الموعد، واطلع مرتّب.',ctaBook:'احجز دورك',ctaPrices:'قائمة الأسعار',rating:'5.0 · 139 تقييمًا في تطبيق ZENAT',pricesTitle:'قائمة الأسعار',pricesLead:'الأسعار محدّثة حسب تطبيق الحجز.',prodTitle:'منتجات للبيع في الصالون',workTitle:'من كرسينا',workLead:'هنا ستظهر صور من أعمال هلال.',bookTitle:'احجز دورك بثوانٍ',bookLead:'اختر الخدمة والموعد المتاح في تطبيق الحجز، واحصل على تأكيد فوري. ويمكنك أيضًا مراسلتنا على واتساب.',bookZ:'احجز عبر التطبيق',bookW:'رسالة واتساب',bookNote:'يرجى الالتزام بالموعد، حتى يحصل الجميع على الخدمة بدون انتظار.',whereTitle:'أين نحن',address:'بير بروين / القاسمي، باقة الغربية',parking:'يوجد موقف سيارات.',followTitle:'تابعونا',followLead:'قصّات جديدة، قبل وبعد، وكل الجديد.',zenatLink:'كل التقييمات في ZENAT',waze:'الملاحة عبر Waze',gmaps:'Google Maps',foot:'© باربر هلال · باقة الغربية',credit:'تصميم وبناء: أركان ديجيتال',
+ cur:'₪',services:[['قصّة رجالي','الخدمة الأكثر طلبًا',50],['قصّة ولد','',50],['علاج للوجه','',200]],
+ prods:[['شامبو ضد القشرة',60],['كريم سيليكون لترطيب وتغذية الشعر',50],['زيت للعناية باللحية والشارب',50],['كريم ترطيب للحية والشارب',50]],
+ gal:['فيد كلاسيكي','لحية مصمّمة','قصّة ولد','خطوط وتصميم','ستايل']}};
+let L='he';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function art(i){const hues=[['#1d5543','#d23c3c'],['#6b4a2b','#c9a25a'],['#173f33','#f1ece3'],['#7d2019','#c9a25a'],['#2b6a58','#d23c3c']][i%5];
+ return `<svg viewBox="0 0 200 250" aria-hidden="true"><rect width="200" height="250" fill="${hues[0]}"/><circle cx="100" cy="250" r="120" fill="#00000030"/><ellipse cx="100" cy="112" rx="46" ry="56" fill="#e9c9a8"/><path d="M54 104 q4 -66 46 -66 q42 0 46 66 q-${10+i*4} -34 -46 -30 q-36 -4 -46 30z" fill="#1d1a18"/>${i%2?'<path d="M62 128 q38 70 76 0 q-6 40 -38 44 q-32 -4 -38 -44z" fill="#1d1a18"/>':''}<path d="M40 250 q60 -70 120 0z" fill="${hues[1]}"/></svg>`}
+const row=(a,b,p,c)=>`<div class="row"><span><b>${esc(a)}</b>${b?`<small>${esc(b)}</small>`:''}</span><span class="fill"></span><span class="p">${p} ${c}</span></div>`;
+function render(){
+ const t=T[L];document.documentElement.lang=L;document.title=t.brand+(L==='he'?' · באקה':' · باقة');
+ document.querySelectorAll('[data-t]').forEach(e=>{if(t[e.dataset.t])e.textContent=t[e.dataset.t]});
+ $('lhe').setAttribute('aria-pressed',L==='he');$('lar').setAttribute('aria-pressed',L==='ar');
+ $('priceList').innerHTML=t.services.map(s=>row(s[0],s[1],s[2],t.cur)).join('');
+ $('prodList').innerHTML=t.prods.map(s=>row(s[0],'',s[1],t.cur)).join('');
+ $('gal').innerHTML=t.gal.map((g,i)=>`<figure>${art(i)}<figcaption>${esc(g)}</figcaption></figure>`).join('');
+}
+$('lhe').addEventListener('click',()=>{L='he';render()});
+$('lar').addEventListener('click',()=>{L='ar';render()});
+const g=$('gal'),step=d=>{const f=g.querySelector('figure');g.scrollBy({left:(f?f.offsetWidth+16:240)*d,behavior:'smooth'})};
+$('gprev').addEventListener('click',()=>step(1));$('gnext').addEventListener('click',()=>step(-1));
+g.tabIndex=0;g.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+render();
+}
+</script>
+</body>
+</html>
