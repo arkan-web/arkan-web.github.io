@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ארכאן דיגיטל</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a local studio talking to shop owners, plain and warm, Hebrew and Arabic
+   IDEA: a shop window full of small business websites, each a lit storefront on a phone
+   PICTURE: a cluster of phone screens showing the demo sites, stacked like shop signs
+   COLOUR and TYPE: warm terracotta field, off-white, ink, one teal accent; Rubik for both scripts
+   LAYOUT: hero with phones, demo cards, packages table, three steps, contact band */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf7f2,#16110e);--ink:light-dark(#1c1714,#f4ece4);--soft:light-dark(#6d625a,#b9aca1);
+ --terra:#b9532f;--terra2:#8f3c20;--teal:#0f766e;--card:light-dark(#ffffff,#211a16);--line:light-dark(#e8ddd2,#3a2e27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+.lead{color:var(--soft);max-width:62ch;margin:12px 0 0}
+nav{position:sticky;top:0;z-index:5;background:var(--terra2);color:#fff;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:8px;background:#fff;display:grid;place-items:center;color:var(--terra2);font-style:normal;font-weight:800}
+nav .links{display:flex;gap:18px;margin-inline-start:auto}
+nav .links a{text-decoration:none;opacity:.88;font-size:15px}
+.lang{display:flex;border:1px solid #ffffff55;border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 12px;min-height:32px;display:grid;place-items:center;font-size:14px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--terra2);font-weight:700}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn.main{background:#fff;color:var(--terra2)}
+.btn.line{border:1.5px solid currentColor}
+.btn.teal{background:var(--teal);color:#fff}
+.btn:focus-visible,.lang button:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.hero{background:linear-gradient(160deg,var(--terra) 0,var(--terra2) 100%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,60px);font-weight:800}
+.hero p{font-size:18px;opacity:.92;max-width:38ch;margin:16px 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.phones{width:100%;aspect-ratio:1/0.85;display:block}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.demo .shot{height:170px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px}
+.demo .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.demo h3{font-size:19px}
+.demo p{margin:0;color:var(--soft);font-size:15px}
+.demo .tag{font-size:13px;color:var(--soft)}
+.demo a.btn{margin-top:auto;align-self:flex-start;min-height:44px;background:var(--teal);color:#fff}
+.soon{opacity:.75}
+table{width:100%;border-collapse:collapse;margin-top:26px;background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:14px 16px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:light-dark(#f3e9df,#2a211c);font-weight:700}
+td.n{white-space:nowrap;font-weight:700;text-align:end}
+th.n{text-align:end}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px;counter-reset:s}
+.step{border-top:4px solid var(--terra);padding-top:14px}
+.step h3{font-size:20px}
+.step p{margin:6px 0 0;color:var(--soft)}
+.contact{background:var(--teal);color:#fff}
+.contact .lead{color:#ffffffd0}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.grid,.steps{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.lang{margin-inline-start:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8.5em;text-align:start}.stack td.n{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;font-weight:500;color:var(--soft)}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top"><i>A</i><span data-t="brand">ארכאן דיגיטל</span></a>
+  <div class="links"><a href="#work" data-t="nWork">דוגמאות</a><a href="#plans" data-t="nPlans">חבילות</a><a href="#how" data-t="nHow">איך זה עובד</a><a href="#contact" data-t="nContact">צור קשר</a></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="lhe" aria-pressed="true">עב</button><button type="button" id="lar" aria-pressed="false">عر</button></div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1 data-t="h1">אתר לעסק שלך, בעברית ובערבית, תוך כמה ימים.</h1>
+      <p data-t="hp">בונים אתרים לעסקים קטנים בטירה והסביבה: מחירון, קביעת תור בוואטסאפ, ניווט ושעות פתיחה. ואנחנו דואגים לכל השאר כל חודש.</p>
+      <div class="btns"><a class="btn main" href="#work" data-t="c1">לראות דוגמה</a><a class="btn line" href="#contact" data-t="c2">לקבל הצעת מחיר</a></div>
+    </div>
+    <svg class="phones" viewBox="0 0 520 440" role="img" aria-label="Phones showing small business websites">
+      <defs>
+        <g id="ph"><rect width="150" height="300" rx="24" fill="#1c1714"/><rect x="8" y="10" width="134" height="280" rx="18" fill="#fbf7f2"/><rect x="55" y="16" width="40" height="8" rx="4" fill="#1c1714"/></g>
+      </defs>
+      <ellipse cx="260" cy="410" rx="220" ry="18" fill="#00000030"/>
+      <g transform="translate(40 110) rotate(-8)"><use href="#ph"/><rect x="8" y="30" width="134" height="80" fill="#0f766e"/><rect x="20" y="122" width="90" height="10" rx="5" fill="#cbbfb3"/><rect x="20" y="140" width="110" height="8" rx="4" fill="#e2d8ce"/><rect x="20" y="156" width="100" height="8" rx="4" fill="#e2d8ce"/><rect x="20" y="240" width="110" height="30" rx="15" fill="#b9532f"/></g>
+      <g transform="translate(330 110) rotate(8)"><use href="#ph"/><rect x="8" y="30" width="134" height="80" fill="#6b4a2b"/><circle cx="75" cy="70" r="24" fill="#f2c14e"/><rect x="20" y="122" width="100" height="10" rx="5" fill="#cbbfb3"/><rect x="20" y="140" width="110" height="8" rx="4" fill="#e2d8ce"/><rect x="20" y="240" width="110" height="30" rx="15" fill="#0f766e"/></g>
+      <g transform="translate(185 60)"><use href="#ph"/><rect x="8" y="30" width="134" height="110" fill="#123a2e"/><rect x="100" y="44" width="16" height="70" rx="8" fill="#f6f2ea"/><path d="M100 56 l16 -8 v8 l-16 8zM100 72 l16 -8 v8 l-16 8zM100 88 l16 -8 v8 l-16 8zM100 104 l16 -8 v8 l-16 8z" fill="#d23c3c"/><circle cx="56" cy="84" r="30" fill="#c9a25a"/><circle cx="56" cy="84" r="24" fill="#1d5543"/><rect x="20" y="152" width="100" height="10" rx="5" fill="#cbbfb3"/><rect x="20" y="170" width="110" height="8" rx="4" fill="#e2d8ce"/><rect x="20" y="186" width="80" height="8" rx="4" fill="#e2d8ce"/><rect x="20" y="240" width="110" height="30" rx="15" fill="#25d366"/></g>
+    </svg>
+  </div>
+</header>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2 data-t="wT">דוגמאות</h2>
+    <p class="lead" data-t="wL">אתרים לדוגמה שאפשר לפתוח ולנסות. כל אחד מותאם לטלפון ועובד בעברית ובערבית.</p>
+    <div class="grid" id="demos"></div>
+  </div>
+</section>
+
+<section class="band" id="plans" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-t="pT">חבילות</h2>
+    <p class="lead" data-t="pL">תשלום אחד על הבנייה, ותשלום חודשי קטן על אחסון, דומיין, אבטחה ועדכונים.</p>
+    <table class="stack"><thead><tr><th data-t="th1">חבילה</th><th data-t="th2">מה כלול</th><th class="n" data-t="th3">הקמה</th><th class="n" data-t="th4">חודשי</th></tr></thead><tbody id="plansBody"></tbody></table>
+    <p class="note" data-t="pN">המחירים משתנים לפי היקף העבודה.</p>
+  </div>
+</section>
+
+<section class="band" id="how" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-t="hT">איך זה עובד</h2>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2 data-t="cT">בואו נדבר על האתר שלכם</h2>
+    <p class="lead" data-t="cL">שלחו את שם העסק ומה אתם צריכים, ונחזור אליכם עם דוגמה והצעת מחיר.</p>
+    <div class="btns" style="margin-top:22px"><a class="btn main" href="mailto:dib.arkan@gmail.com?subject=%D7%90%D7%AA%D7%A8%20%D7%9C%D7%A2%D7%A1%D7%A7" data-t="cB">שליחת מייל</a></div>
+    <p style="margin:12px 0 0;opacity:.9">dib.arkan@gmail.com</p>
+  </div>
+</section>
+
+<footer><span data-t="f1">© ארכאן דיגיטל · טירה</span><span data-t="f2">ארכאן מנסור הדרכה, יזמות ושיווק</span></footer>
+
+<script>
+{
+const T={
+he:{brand:'ארכאן דיגיטל',nWork:'דוגמאות',nPlans:'חבילות',nHow:'איך זה עובד',nContact:'צור קשר',h1:'אתר לעסק שלך, בעברית ובערבית, תוך כמה ימים.',hp:'בונים אתרים לעסקים קטנים בטירה והסביבה: מחירון, קביעת תור בוואטסאפ, ניווט ושעות פתיחה. ואנחנו דואגים לכל השאר כל חודש.',c1:'לראות דוגמה',c2:'לקבל הצעת מחיר',wT:'דוגמאות',wL:'אתרים לדוגמה שאפשר לפתוח ולנסות. כל אחד מותאם לטלפון ועובד בעברית ובערבית.',pT:'חבילות',pL:'תשלום אחד על הבנייה, ותשלום חודשי קטן על אחסון, דומיין, אבטחה ועדכונים.',th1:'חבילה',th2:'מה כלול',th3:'הקמה',th4:'חודשי',pN:'המחירים משתנים לפי היקף העבודה.',hT:'איך זה עובד',cT:'בואו נדבר על האתר שלכם',cL:'שלחו את שם העסק ומה אתם צריכים, ונחזור אליכם עם דוגמה והצעת מחיר.',cB:'שליחת מייל',f1:'© ארכאן דיגיטל · טירה',f2:'ארכאן מנסור הדרכה, יזמות ושיווק',
+ open:'לפתוח את האתר',soon:'בקרוב',
+ demos:[['מספרה','#123a2e','מחירון, קביעת תור בוואטסאפ, שעות פתיחה וניווט.','demo-barber/'],['מסעדה / פיצרייה','#6b4a2b','תפריט עם תמונות, הזמנה בוואטסאפ, משלוחים.',''],['מורה פרטי / חוגים','#0f766e','מערכת שעות, הרשמה, המלצות של תלמידים.','']],
+ plans:[['בסיס','דף אחד: מי אנחנו, שירותים, תמונות, כפתור וואטסאפ, מפה','900–1,500 ₪','79 ₪'],['עסק','עד 5 עמודים, עברית וערבית, טופס פניות, גלריה','2,000–3,500 ₪','149 ₪'],['פרו','הכול בחבילת עסק, ובנוסף תורים או חנות קטנה ועדכוני תוכן חודשיים','4,000–6,000 ₪','249 ₪']],
+ steps:[['שיחה קצרה','מספרים לנו על העסק, השירותים והמחירים, ושולחים כמה תמונות.'],['דוגמה תוך כמה ימים','אנחנו בונים את האתר ושולחים לכם קישור. מתקנים עד שזה בדיוק כמו שרציתם.'],['עולים לאוויר','מחברים דומיין משלכם, רושמים בגוגל מפות, ומטפלים באתר כל חודש.']]},
+ar:{brand:'أركان ديجيتال',nWork:'نماذج',nPlans:'الباقات',nHow:'كيف نعمل',nContact:'تواصل',h1:'موقع لمصلحتك، بالعربي والعبري، خلال أيام.',hp:'نبني مواقع للمصالح الصغيرة في الطيرة والمنطقة: قائمة أسعار، حجز دور عبر واتساب، ملاحة وساعات عمل. ونحن نهتم بالباقي كل شهر.',c1:'شاهد نموذجًا',c2:'اطلب عرض سعر',wT:'نماذج',wL:'مواقع نموذجية يمكنك فتحها وتجربتها. كلها ملائمة للهاتف وتعمل بالعربية والعبرية.',pT:'الباقات',pL:'دفعة واحدة للبناء، ودفعة شهرية صغيرة للاستضافة والدومين والحماية والتحديثات.',th1:'الباقة',th2:'ماذا تشمل',th3:'التأسيس',th4:'شهريًا',pN:'الأسعار تتغير حسب حجم العمل.',hT:'كيف نعمل',cT:'خلّينا نحكي عن موقعك',cL:'أرسل اسم المصلحة وما تحتاجه، ونرجع لك بنموذج وعرض سعر.',cB:'إرسال إيميل',f1:'© أركان ديجيتال · الطيرة',f2:'أركان منصور للإرشاد والريادة والتسويق',
+ open:'افتح الموقع',soon:'قريبًا',
+ demos:[['صالون حلاقة','#123a2e','قائمة أسعار، حجز دور عبر واتساب، ساعات عمل وملاحة.','demo-barber/'],['مطعم / بيتزا','#6b4a2b','قائمة طعام مع صور، طلب عبر واتساب، توصيل.',''],['معلّم خصوصي / دورات','#0f766e','جدول حصص، تسجيل، توصيات الطلاب.','']],
+ plans:[['أساسية','صفحة واحدة: من نحن، خدمات، صور، زر واتساب، خريطة','900–1,500 ₪','79 ₪'],['مصلحة','حتى 5 صفحات، عربي وعبري، نموذج تواصل، معرض صور','2,000–3,500 ₪','149 ₪'],['برو','كل ما في باقة المصلحة، إضافة لحجز دور أو متجر صغير وتحديثات شهرية','4,000–6,000 ₪','249 ₪']],
+ steps:[['محادثة قصيرة','تخبرنا عن المصلحة والخدمات والأسعار، وترسل بعض الصور.'],['نموذج خلال أيام','نبني الموقع ونرسل لك رابطًا. نعدّل حتى يصبح تمامًا كما تريد.'],['الإطلاق','نربط دومين خاص بك، نسجّلك في خرائط جوجل، ونهتم بالموقع كل شهر.']]}};
+let L='he';const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){const t=T[L];document.documentElement.lang=L;document.title=t.brand;
+ document.querySelectorAll('[data-t]').forEach(e=>{if(t[e.dataset.t])e.textContent=t[e.dataset.t]});
+ $('lhe').setAttribute('aria-pressed',L==='he');$('lar').setAttribute('aria-pressed',L==='ar');
+ $('demos').innerHTML=t.demos.map(d=>`<article class="demo ${d[3]?'':'soon'}"><div class="shot" style="background:${d[1]}">${esc(d[0])}</div><div class="body"><h3>${esc(d[0])}</h3><p>${esc(d[2])}</p>${d[3]?`<a class="btn" href="${d[3]}">${esc(t.open)}</a>`:`<span class="tag">${esc(t.soon)}</span>`}</div></article>`).join('');
+ $('plansBody').innerHTML=t.plans.map(p=>`<tr><td data-l="${esc(t.th1)}"><b>${esc(p[0])}</b></td><td data-l="${esc(t.th2)}">${esc(p[1])}</td><td class="n" data-l="${esc(t.th3)}">${esc(p[2])}</td><td class="n" data-l="${esc(t.th4)}">${esc(p[3])}</td></tr>`).join('');
+ $('steps').innerHTML=t.steps.map(s=>`<div class="step"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');}
+$('lhe').addEventListener('click',()=>{L='he';render()});$('lar').addEventListener('click',()=>{L='ar';render()});
+render();
+}
+</script>
+</body>
+</html>
